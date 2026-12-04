@@ -5,8 +5,7 @@ A personal website to talk about me :), see it here: [https://sami.shakkour.dev/
 ## Running it locally
 
 ```bash
-npm install
-npm run dev
+npm i && npm start
 ```
 
 Then open http://localhost:8080
