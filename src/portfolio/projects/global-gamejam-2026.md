@@ -1,7 +1,7 @@
 ---
 title: Maskable - GGJ 2026
 description: 'My submissions to the Global Game Jam 2026 "Masks" theme, with the modifier "Chaos".'
-preview: maskable/maskable.png
+banner: maskable/maskable.png
 date: 2026-01-29
 buttons:
     - label: GGJ2026 Page

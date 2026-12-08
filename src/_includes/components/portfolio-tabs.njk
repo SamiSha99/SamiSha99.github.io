@@ -22,8 +22,8 @@
             {%- for item in collections.portfolio | reverse %}
             {%- if item.data.tab == tab.id %}
             <article class="portfolio-card">
-                {%- if item.data.preview %}
-                <img class="portfolio-card-image" src="{{ item.data.preview | previewSrc }}" alt="" eleventy:widths="640" />
+                {%- if item.data.banner %}
+                <img class="portfolio-card-image" src="{{ item.data.banner | bannerSrc }}" alt="" eleventy:widths="640" />
                 {%- else %}
                 <div class="portfolio-card-image portfolio-card-placeholder">{{ item.data.title }}</div>
                 {%- endif %}

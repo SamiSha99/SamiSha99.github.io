@@ -1,7 +1,7 @@
 ---
 title: Online Communication
 description: "Expands online communication features for A Hat in Time."
-preview: onlinecommunication/logo.png
+banner: onlinecommunication/logo.png
 date: 2024-06-27
 buttons:
     - label: Repository

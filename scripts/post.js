@@ -1,11 +1,11 @@
 import { z } from "zod";
 import animations from "../src/_data/animations.js";
 
-// Image of a `preview`, .mp4 files use their poster instead.
-export const previewSrc = (preview) =>
-    /\.mp4$/i.test(preview)
-        ? `/assets/videos/${preview.replace(/\.mp4$/i, "_poster.jpg")}`
-        : `/assets/images/${preview}`;
+// Image of a `banner`, .mp4 files use their poster instead.
+export const bannerSrc = (banner) =>
+    /\.mp4$/i.test(banner)
+        ? `/assets/videos/${banner.replace(/\.mp4$/i, "_poster.jpg")}`
+        : `/assets/images/${banner}`;
 
 // `src` is relative to /assets/images/, or to /assets/videos/ for .mp4 files.
 const mediaSchema = z.object({
@@ -19,8 +19,8 @@ const postSchema = z.object({
     description: z.string(),
     // Listing pages show the newest first.
     date: z.date(),
-    // Thumbnail and link preview, same path as a `media` src. If empty it will show `title` instead, `false` disables the link preview.
-    preview: z.union([z.string(), z.literal(false)]).optional(),
+    // The Image on top of the post and the link preview image, same path as a `media` src. If empty it will show `title` instead, `false` disables the link preview.
+    banner: z.union([z.string(), z.literal(false)]).optional(),
     categories: z.array(z.string()).optional(),
     buttons: z
         .array(z.object({ label: z.string(), href: z.string(), className: z.string().optional() }))

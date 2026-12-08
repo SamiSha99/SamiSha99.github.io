@@ -39,7 +39,7 @@ function ovalIcons(icons) {
         .join("");
 }
 
-// If no preview set, use the title of the page centered on a random dark hue background, `icons` (SVG markup) get placed in an oval around it.
+// If no banner set, use the title of the page centered on a random dark hue background, `icons` (SVG markup) get placed in an oval around it.
 export function titleCard(title, icons = []) {
     const escaped = title.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
     const lines = escaped.split(" ").reduce((lines, word) => {
@@ -62,7 +62,7 @@ export function titleCard(title, icons = []) {
     );
 }
 
-// The `preview` image (og:image) of the meta link when a page is shared, `source` is the file's path or the `titleCard`.
+// The `banner` image (og:image) of the meta link when a page is shared, `source` is the file's path or the `titleCard`.
 export async function ogImage(source, data) {
     const stats = await Image(source, {
         widths: [1200],

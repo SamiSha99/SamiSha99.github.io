@@ -1,7 +1,7 @@
 ---
 title: Typer Shark!
 description: 'Mod submission to the A Hat in Time "Ocean Exploration" Modding Jam that recreates the video game "Typer Shark!".'
-preview: typershark/portrait.png
+banner: typershark/portrait.png
 date: 2022-09-16
 buttons:
     - label: Steam Workshop

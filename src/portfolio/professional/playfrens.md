@@ -1,7 +1,7 @@
 ---
 title: Playfrens
 description: "Playfrens helps you plan with friends what to play next."
-preview: playfrens/main_screen.png
+banner: playfrens/main_screen.png
 date: 2024-09-18
 buttons:
     - label: playfrens.com
