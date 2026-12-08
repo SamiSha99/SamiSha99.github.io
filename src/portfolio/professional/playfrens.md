@@ -1,7 +1,7 @@
 ---
 title: Playfrens
 description: "Playfrens helps you plan with friends what to play next."
-banner: playfrens/main_screen.png
+banner: playfrens/playfrens_banner.png
 date: 2024-09-18
 buttons:
     - label: playfrens.com
@@ -16,4 +16,3 @@ media:
 ---
 
 An organization app designed to help users plan with their friends which games they want to play together. Users create Boards, add games into it, invite participants, manage schedules, playthrough groups and discover games that people have a matching interest with. Built with React, Node.js. Using Express.js and supabase for backend.
-
