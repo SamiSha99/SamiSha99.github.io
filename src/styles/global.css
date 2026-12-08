@@ -704,6 +704,17 @@ h2.post-year {
     margin: 0.5rem 0 0;
 }
 
+.banner {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 1;
+    object-fit: cover;
+    mask-image: linear-gradient(to bottom, #000 70%, transparent);
+    background-color: black;
+}
+
 /* Shown once scrolled a screen down */
 .back-to-top {
     position: fixed;

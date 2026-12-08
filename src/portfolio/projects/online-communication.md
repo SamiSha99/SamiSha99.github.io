@@ -1,6 +1,6 @@
 ---
 title: Online Communication
-description: "Chatless self-moderated A Hat in Time mod that improves communication between online players."
+description: "Expands online communication features for A Hat in Time."
 preview: onlinecommunication/logo.png
 date: 2024-06-27
 buttons:
