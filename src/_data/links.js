@@ -33,14 +33,14 @@ export default [
             "My Steam profile's comments are open, please provide a reason before sending a friend request.",
         other: true,
     },
-    {
-        name: "Discord",
-        handle: "samisha",
-        icon: "discord",
-        tags: "",
-        description: "Will not accept unless I recognize you.",
-        other: true,
-    },
+    // {
+    //     name: "Discord",
+    //     handle: "samisha",
+    //     icon: "discord",
+    //     tags: "",
+    //     description: "Will not accept unless I recognize you.",
+    //     other: true,
+    // },
     {
         name: "Reddit",
         url: "https://www.reddit.com/user/SamiSha_/",
