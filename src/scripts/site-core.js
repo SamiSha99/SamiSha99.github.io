@@ -21,13 +21,12 @@ function resume() {
 
 initNudge();
 
-const animationToggle = document.getElementById("animation-toggle");
+const animationToggle = document.getElementById("animations-toggle-checkbox");
 
 function updateAnimationToggle() {
     const off = document.documentElement.classList.contains("no-motion");
-    const toggle = animationToggle.querySelector("a");
-    toggle.textContent = off ? "[ ] animations" : "[x] animations";
-    toggle.setAttribute("aria-checked", String(!off));
+    animationToggle.checked = !off;
+    animationToggle.closest("a").setAttribute("aria-checked", String(!off));
 }
 
 function toggleAnimations() {
@@ -41,7 +40,7 @@ function toggleAnimations() {
 }
 
 if (animationToggle && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    animationToggle.remove();
+    animationToggle.closest("a").remove();
 } else if (animationToggle) {
     updateAnimationToggle();
 }
@@ -108,7 +107,13 @@ if (firstTab && !openTab(location.hash.slice(1))) openTab(firstTab.id);
 
 const backToTop = document.querySelector(".back-to-top");
 if (backToTop) {
-    const update = () => (backToTop.hidden = window.scrollY < window.innerHeight);
+    const stickyPanel = document.querySelector(".sticky-panel");
+    const update = () => {
+        backToTop.hidden = window.scrollY < window.innerHeight;
+        const distanceToBottom =
+            document.documentElement.scrollHeight - (window.scrollY + window.innerHeight);
+        stickyPanel?.classList.toggle("dimmed", distanceToBottom <= window.innerHeight / 4);
+    };
     window.addEventListener("scroll", update, { passive: true });
     update();
     backToTop.addEventListener("click", (event) => {
@@ -116,4 +121,3 @@ if (backToTop) {
         window.scrollTo({ top: 0 });
     });
 }
-

@@ -334,10 +334,6 @@ a.intro-portfolio-link {
     flex: 1 1 0;
 }
 
-.footer-settings {
-    opacity: 0.67;
-}
-
 /* Own row under everything */
 .footer-bottom {
     flex-basis: 100%;
@@ -717,15 +713,37 @@ h2.post-year {
 }
 
 /* Shown once scrolled a screen down */
-.back-to-top {
+.sticky-panel {
     position: fixed;
     right: 1rem;
     bottom: 1rem;
     z-index: 3;
-}
+    border: var(--border-width) solid var(--primary-text-color);
+    font-family: var(--font-family);
+    font-size: 14px;
+    background-color: var(--hovered-link-button-color);
+    color: var(--primary-text-color);
+    a {
+        padding: 0.25rem;
+        display: inline-block;
+        padding: 6px 8px;
 
-.back-to-top[hidden] {
-    display: none;
+        color: var(--primary-text-color);
+        vertical-align: middle;
+        &:hover {
+            color: var(--hovered-link-color);
+        }
+    }
+
+    a:has(input) {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    input[type="checkbox"] {
+        margin: 0;
+    }
 }
 
 .post-content {
@@ -921,10 +939,6 @@ pre a:not(:hover) {
         text-align: center;
     }
 
-    .site-footer .footer-settings {
-        margin-top: 0.5rem;
-    }
-
     /* Image always on top */
     .portfolio-card {
         grid-template-columns: 1fr;
@@ -941,5 +955,17 @@ pre a:not(:hover) {
         position: relative;
         z-index: 1;
         margin-bottom: 8px;
+    }
+
+    .sticky-panel {
+        bottom: 4rem;
+        transition: opacity 0.2s;
+        /* Dimmed near the page bottom so it doesn't cover the footer */
+        &.dimmed {
+            opacity: 0.4;
+        }
+        &.dimmed:hover {
+            opacity: 1;
+        }
     }
 }

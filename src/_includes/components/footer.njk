@@ -15,16 +15,6 @@
             -
             <a onclick="resume()">resume</a>
         </div>
-        <div class="footer-settings">
-            <span id="animation-toggle">
-                <a onclick="toggleAnimations()" role="checkbox" aria-checked="true">[x] animations</a>
-                -
-            </span>
-            <a
-                href="/canvas"
-                target="_blank"
-                rel="noopener noreferrer">[view canvas]</a>
-        </div>
     </div>
     <nav class="social-links" aria-label="Social links">
         {%- for link in links | selectattr("footer") %}
