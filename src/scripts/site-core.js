@@ -1,5 +1,43 @@
 import { initNudge } from "./nudge.js";
 
+// spaæaaaacccccceeeeee!!!1
+if (window.location.pathname === "/" || window.location.pathname === "/canvas/") {
+    const audio = new Audio("/assets/audio/space_ambience.mp3");
+    audio.muted = true;
+    const fadeInTime = 10;
+    const volume = 0.05;
+
+    document.addEventListener("click", async () => {
+        audio.muted = false;
+        playAmbience();
+    });
+
+    async function playAmbience() {
+        if (audio.paused) {
+            audio.currentTime = 0;
+            audio.loop = true;
+            audio.volume = 0.0;
+            await audio.play();
+            // snappy audio still a thing, but im too lazy, 144 should do it
+            fadeIn(audio, volume, 0, 1000 * fadeInTime, 144 * fadeInTime);
+        }
+    }
+
+    function fadeIn(audioElement, maxVol, startDelay, fadeInTime, steps) {
+        let i = 0;
+        let interval = fadeInTime / steps;
+        setTimeout(function () {
+            let intervalId = setInterval(function () {
+                let volume = (maxVol / steps) * i;
+                audioElement.volume = volume;
+                if (++i >= steps) clearInterval(intervalId);
+            }, interval);
+        }, startDelay);
+    }
+
+    playAmbience();
+}
+
 function blockPage() {
     document.body.innerHTML = `
     <div style="display:flex;justify-content:center;align-items:center;height:100vh;flex-direction:column;text-align:center;">
@@ -76,6 +114,7 @@ window.resume = resume;
 window.toggleAnimations = toggleAnimations;
 
 function openTab(tabId) {
+    if (!tabId) return;
     const panel = document.getElementById(tabId);
     if (!panel?.classList.contains("tab-content")) return false;
 
@@ -106,8 +145,9 @@ const firstTab = document.querySelector(".tab-content");
 if (firstTab && !openTab(location.hash.slice(1))) openTab(firstTab.id);
 
 const backToTop = document.querySelector(".back-to-top");
+console.log(backToTop);
+const stickyPanel = document.querySelector(".sticky-panel");
 if (backToTop) {
-    const stickyPanel = document.querySelector(".sticky-panel");
     const update = () => {
         backToTop.hidden = window.scrollY < window.innerHeight;
         const distanceToBottom =
