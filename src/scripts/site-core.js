@@ -14,7 +14,7 @@ const loadSound = async (url) => {
 const hoverSound = loadSound("/assets/audio/modern_hover.wav");
 const clickSound = loadSound("/assets/audio/modern_click.wav");
 
-const playSound = async (sound, volume = 0.2) => {
+const playSound = async (sound, volume = 0.25) => {
     const source = new AudioBufferSourceNode(uiAudioContext, { buffer: await sound });
     source
         .connect(new GainNode(uiAudioContext, { gain: volume }))
@@ -35,24 +35,24 @@ document.querySelectorAll("a, button").forEach((element) => {
 
 // spaæaaaacccccceeeeee!!!1
 if (window.location.pathname === "/" || window.location.pathname === "/canvas/") {
-    const audio = new Audio("/assets/audio/space_ambience.mp3");
+    const audio = new Audio("/assets/audio/loneliness.mp3");
     audio.muted = true;
-    const fadeInTime = 6;
-    const volume = 0.05;
+    const fadeInTime = 10;
+    const volume = 0.1;
 
     document.addEventListener("click", async () => {
         audio.muted = false;
-        playAmbience();
+        playAmbience(true);
     });
 
-    async function playAmbience() {
+    async function playAmbience(doFadeIn = false) {
         if (audio.paused) {
             audio.currentTime = 0;
             audio.loop = true;
             audio.volume = 0.0;
             await audio.play();
             // snappy audio still a thing, but im too lazy, 144 should do it
-            fadeIn(audio, volume, 0, 1000 * fadeInTime, 144 * fadeInTime);
+            fadeIn(audio, volume, 0, 1000 * fadeInTime, 300 * fadeInTime);
         }
     }
 
@@ -60,15 +60,13 @@ if (window.location.pathname === "/" || window.location.pathname === "/canvas/")
         let i = 0;
         let interval = fadeInTime / steps;
         setTimeout(function () {
-            let intervalId = setInterval(function () {
+            let intervalId = setInterval(() => {
                 let volume = (maxVol / steps) * i;
                 audioElement.volume = volume;
                 if (++i >= steps) clearInterval(intervalId);
             }, interval);
         }, startDelay);
     }
-
-    playAmbience();
 }
 
 function blockPage() {
