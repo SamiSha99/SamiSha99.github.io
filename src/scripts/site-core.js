@@ -14,7 +14,7 @@ const loadSound = async (url) => {
 const hoverSound = loadSound("/assets/audio/modern_hover.wav");
 const clickSound = loadSound("/assets/audio/modern_click.wav");
 
-const playSound = async (sound, volume = 0.125) => {
+const playSound = async (sound, volume = 0.2) => {
     const source = new AudioBufferSourceNode(uiAudioContext, { buffer: await sound });
     source
         .connect(new GainNode(uiAudioContext, { gain: volume }))
@@ -38,7 +38,7 @@ if (window.location.pathname === "/" || window.location.pathname === "/canvas/")
     const audio = new Audio("/assets/audio/space_ambience.mp3");
     audio.muted = true;
     const fadeInTime = 6;
-    const volume = 0.03;
+    const volume = 0.05;
 
     document.addEventListener("click", async () => {
         audio.muted = false;
