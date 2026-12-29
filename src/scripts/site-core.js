@@ -1,11 +1,44 @@
 import { initNudge } from "./nudge.js";
 
+// hehe funny sounds :3 (probably mute option idk)
+const uiAudioContext = new AudioContext();
+
+const constantSourceNode = new ConstantSourceNode(uiAudioContext, { offset: 0.00001 });
+constantSourceNode.connect(uiAudioContext.destination);
+constantSourceNode.start();
+
+const loadSound = async (url) => {
+    const response = await fetch(url);
+    return uiAudioContext.decodeAudioData(await response.arrayBuffer());
+};
+const hoverSound = loadSound("/assets/audio/modern_hover.wav");
+const clickSound = loadSound("/assets/audio/modern_click.wav");
+
+const playSound = async (sound, volume = 0.125) => {
+    const source = new AudioBufferSourceNode(uiAudioContext, { buffer: await sound });
+    source
+        .connect(new GainNode(uiAudioContext, { gain: volume }))
+        .connect(uiAudioContext.destination);
+    source.start();
+};
+
+["pointerdown", "keydown", "click"].forEach((type) => {
+    document.addEventListener(type, () => uiAudioContext.resume(), { capture: true });
+});
+
+document.querySelectorAll("a, button").forEach((element) => {
+    element.addEventListener("mouseenter", () => {
+        if (uiAudioContext.state === "running") playSound(hoverSound);
+    });
+    element.addEventListener("pointerdown", () => playSound(clickSound));
+});
+
 // spaæaaaacccccceeeeee!!!1
 if (window.location.pathname === "/" || window.location.pathname === "/canvas/") {
     const audio = new Audio("/assets/audio/space_ambience.mp3");
     audio.muted = true;
-    const fadeInTime = 10;
-    const volume = 0.05;
+    const fadeInTime = 6;
+    const volume = 0.03;
 
     document.addEventListener("click", async () => {
         audio.muted = false;
@@ -145,7 +178,6 @@ const firstTab = document.querySelector(".tab-content");
 if (firstTab && !openTab(location.hash.slice(1))) openTab(firstTab.id);
 
 const backToTop = document.querySelector(".back-to-top");
-console.log(backToTop);
 const stickyPanel = document.querySelector(".sticky-panel");
 if (backToTop) {
     const update = () => {
