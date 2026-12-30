@@ -47,13 +47,44 @@
 :root {
     --primary-text-color: ghostwhite;
     --primary-background-color: black;
-    --highlight-text-color: white;
+    --highlight-text-color: ghostwhite;
+
+    --page-overlay-color: rgba(0, 0, 0, 0.8);
+    --backdrop-color: rgba(0, 0, 0, 0.975);
+    --subtle-background-color: rgba(255, 255, 255, 0.05);
 
     --border-color: ghostwhite;
     --border-width: 2px;
     --media-border-width: 5px;
 
     --font-family: "Maple Mono", monospace;
+    --shake-intensity: 0.25em;
+}
+
+:root.light {
+    --primary-text-color: black;
+    --primary-background-color: ghostwhite;
+    --highlight-text-color: black;
+    --border-color: black;
+
+    --page-overlay-color: rgba(248, 248, 255, 0.8);
+    --backdrop-color: rgba(248, 248, 255, 0.975);
+    --subtle-background-color: rgba(0, 0, 0, 0.05);
+
+    --visited-link-color: hsl(var(--default-hue) 80% 25%);
+    --hovered-link-color: hsl(var(--default-hue) 90% 32%);
+    --hovered-link-button-color: hsl(var(--default-hue) 60% 90%);
+}
+
+:root.light #mainCanvas {
+    background-color: black;
+    filter: invert(1) hue-rotate(180deg);
+    mix-blend-mode: multiply;
+}
+
+.switch-mode-shake {
+    animation-name: shake-page;
+    animation-duration: 0.5s;
 }
 
 h2 {
@@ -98,9 +129,9 @@ body {
     min-height: 100vh;
     width: min(740px, calc(100vw - 16px));
     padding: 0 8px;
-    background-color: rgba(0, 0, 0, 0.8);
+    background-color: var(--page-overlay-color);
     margin: auto;
-    box-shadow: rgba(0, 0, 0, 0.8) 0px 0px 50px 50px;
+    box-shadow: var(--page-overlay-color) 0px 0px 50px 50px;
 }
 
 .page-content {
@@ -113,7 +144,7 @@ body {
     z-index: 3;
     margin-inline: -8px;
     padding: 10px 8px;
-    background-color: #000;
+    background-color: var(--primary-background-color);
 }
 
 /* Full width fade under the header, a box-shadow's blur would thin out at the sides. */
@@ -124,7 +155,7 @@ body {
     left: 0;
     right: 0;
     height: 18px;
-    background: linear-gradient(#000, transparent);
+    background: linear-gradient(var(--primary-background-color), transparent);
     pointer-events: none;
 }
 
@@ -481,6 +512,10 @@ hr {
     font-size: 28px;
 }
 
+:root.light .label-content {
+    color: var(--primary-background-color);
+}
+
 dialog {
     padding: 0;
     border: none;
@@ -494,7 +529,7 @@ dialog::backdrop {
 }
 
 dialog::backdrop {
-    background-color: rgba(0, 0, 0, 0.975);
+    background-color: var(--backdrop-color);
 }
 
 /* Visible so they can move past a dialog's edge without a scrollbar */
@@ -514,7 +549,7 @@ dialog:has([data-nudge]) {
 }
 
 .goverlay {
-    background: rgba(0, 0, 0, 0.975);
+    background: var(--backdrop-color);
 }
 
 .glightbox-container {
@@ -744,6 +779,21 @@ h2.post-year {
     input[type="checkbox"] {
         margin: 0;
     }
+
+    .theme-icon {
+        cursor: pointer;
+    }
+
+    .theme-icon svg {
+        display: block;
+        height: 1.25em;
+        fill: currentColor;
+    }
+}
+
+:root:not(.light) .theme-icon svg:last-child,
+:root.light .theme-icon svg:first-child {
+    display: none;
 }
 
 .post-content {
@@ -826,7 +876,7 @@ h2.post-year {
 }
 
 .post-content pre {
-    background-color: rgba(255, 255, 255, 0.05);
+    background-color: var(--subtle-background-color);
     padding: 12px;
     overflow-x: auto;
     border: 1px solid var(--border-color);
@@ -844,7 +894,7 @@ body :is(pre, code)[class*="language-"] {
     border: 1px solid var(--border-color);
     border-radius: 3px;
     padding: 1px 6px;
-    background-color: rgba(255, 255, 255, 0.05);
+    background-color: var(--subtle-background-color);
 }
 
 pre.site-tree.language-text,
@@ -875,12 +925,56 @@ pre a:not(:hover) {
     background: none;
 }
 
+/* Light colors for prism.css, which is a dark only theme */
+:root.light {
+    & :is(pre, code)[class*="language-"] {
+        color: #333;
+    }
+    & :not(pre) > code[class*="language-"],
+    & pre[class*="language-"] {
+        background: #ececf4;
+    }
+    & .token:is(.comment, .block-comment, .prolog, .doctype, .cdata) {
+        color: #666;
+    }
+    & .token.punctuation {
+        color: #555;
+    }
+    & .token:is(.tag, .attr-name, .namespace, .deleted) {
+        color: #b3262b;
+    }
+    & .token.function-name {
+        color: #1f5f9e;
+    }
+    & .token:is(.boolean, .number, .function) {
+        color: #a34700;
+    }
+    & .token:is(.property, .class-name, .constant, .symbol) {
+        color: #7d5700;
+    }
+    & .token:is(.selector, .important, .atrule, .keyword, .builtin) {
+        color: #8a3a8c;
+    }
+    & .token:is(.string, .char, .attr-value, .regex, .variable) {
+        color: #256b45;
+    }
+    & .token:is(.operator, .entity, .url) {
+        color: #0b6664;
+    }
+}
+
 @media (max-width: 480px) {
+    :root {
+        --page-overlay-color: rgba(0, 0, 0, 0.725);
+    }
+
+    :root.light {
+        --page-overlay-color: rgba(248, 248, 255, 0.725);
+    }
+
     #mainpage {
         width: calc(100vw - 1rem);
         padding: 0 0.5rem;
-        background-color: rgba(0, 0, 0, 0.725);
-        box-shadow: rgba(0, 0, 0, 0.725) 0px 0px 50px 50px;
     }
 
     .nav {

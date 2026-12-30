@@ -26,6 +26,11 @@
     }
 }
 
+:root.light .under-construction {
+    --construction-color: hsl(48 100% 27%);
+    background-color: rgba(255, 204, 0, 0.15);
+}
+
 @media (max-width: 480px) {
     .under-construction {
         margin-top: 1rem;

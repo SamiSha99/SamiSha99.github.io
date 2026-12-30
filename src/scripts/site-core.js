@@ -1,5 +1,27 @@
 import { initNudge } from "./nudge.js";
 
+// Light mode support
+const isLight = () => localStorage.getItem("light-mode");
+const themeIcon = document.querySelector(".theme-icon");
+
+const applyTheme = () => {
+    const light = !!isLight();
+    document.documentElement.classList.toggle("light", light);
+    themeIcon?.setAttribute("aria-checked", "" + light);
+};
+
+const toggleLocalStorageItem = () => {
+    if (isLight()) localStorage.removeItem("light-mode");
+    else localStorage.setItem("light-mode", "set");
+};
+
+applyTheme();
+
+themeIcon?.addEventListener("click", () => {
+    toggleLocalStorageItem();
+    applyTheme();
+});
+
 // hehe funny sounds :3 (probably mute option idk)
 const uiAudioContext = new AudioContext();
 
@@ -35,37 +57,48 @@ document.querySelectorAll("a, button").forEach((element) => {
 
 // spaæaaaacccccceeeeee!!!1
 if (window.location.pathname === "/" || window.location.pathname === "/canvas/") {
-    const audio = new Audio("/assets/audio/loneliness.mp3");
-    audio.muted = true;
-    const fadeInTime = 10;
     const volume = 0.1;
+    const fadeInTime = 10;
+    const switchFadeTime = 2;
 
-    document.addEventListener("click", async () => {
-        audio.muted = false;
-        playAmbience(true);
+    const createAmbience = () => {
+        const track = isLight() ? "loneliness" : "space_ambience";
+        const audio = new Audio(`/assets/audio/${track}.mp3`);
+        audio.loop = true;
+        audio.volume = 0;
+        return audio;
+    };
+    let ambience = createAmbience();
+
+    themeIcon?.addEventListener("click", () => {
+        const previous = ambience;
+        fade(previous, 0, switchFadeTime, () => previous.pause());
+        ambience = createAmbience();
+        playAmbience(switchFadeTime);
     });
 
-    async function playAmbience(doFadeIn = false) {
-        if (audio.paused) {
-            audio.currentTime = 0;
-            audio.loop = true;
-            audio.volume = 0.0;
-            await audio.play();
-            // snappy audio still a thing, but im too lazy, 144 should do it
-            fadeIn(audio, volume, 0, 1000 * fadeInTime, 300 * fadeInTime);
-        }
+    document.addEventListener("click", () => playAmbience(fadeInTime));
+
+    async function playAmbience(seconds) {
+        if (!ambience.paused) return;
+        const audio = ambience;
+        await audio.play();
+        // could just have switched while it was loading
+        if (audio === ambience) fade(audio, volume, seconds);
+        else audio.pause();
     }
 
-    function fadeIn(audioElement, maxVol, startDelay, fadeInTime, steps) {
-        let i = 0;
-        let interval = fadeInTime / steps;
-        setTimeout(function () {
-            let intervalId = setInterval(() => {
-                let volume = (maxVol / steps) * i;
-                audioElement.volume = volume;
-                if (++i >= steps) clearInterval(intervalId);
-            }, interval);
-        }, startDelay);
+    function fade(audio, target, seconds, onDone) {
+        clearInterval(audio.fadeInterval);
+        const from = audio.volume;
+        const start = performance.now();
+        audio.fadeInterval = setInterval(() => {
+            const progress = Math.min(1, (performance.now() - start) / (seconds * 1000));
+            audio.volume = from + (target - from) * progress;
+            if (progress < 1) return;
+            clearInterval(audio.fadeInterval);
+            onDone?.();
+        }, 30);
     }
 }
 
