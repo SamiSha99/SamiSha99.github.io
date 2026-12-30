@@ -58,6 +58,7 @@ document.querySelectorAll("a, button").forEach((element) => {
 // spaæaaaacccccceeeeee!!!1
 if (window.location.pathname === "/" || window.location.pathname === "/canvas/") {
     const volume = 0.1;
+    const volumeLight = 0.09;
     const fadeInTime = 10;
     const switchFadeTime = 2;
 
@@ -84,7 +85,7 @@ if (window.location.pathname === "/" || window.location.pathname === "/canvas/")
         const audio = ambience;
         await audio.play();
         // could just have switched while it was loading
-        if (audio === ambience) fade(audio, volume, seconds);
+        if (audio === ambience) fade(audio, isLight() ? volumeLight : volume, seconds);
         else audio.pause();
     }
 

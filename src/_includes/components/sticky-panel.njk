@@ -1,6 +1,8 @@
 
 <div class="sticky-panel button">
     <span class="back-to-top"><a href="#mainpage" hidden>↑ top</a>|</span><!--
- --><a onclick="toggleAnimations()" role="checkbox" aria-checked="true"><input id="animations-toggle-checkbox" type="checkbox"/> motion</a>|<!--
+ -->{%- if forceMotion !== true %}<!--
+    --><a onclick="toggleAnimations()" role="checkbox" aria-checked="true"><input id="animations-toggle-checkbox" type="checkbox"/> motion</a>|<!--
+ -->{%- endif %}<!--
  --><a class="theme-icon" role="checkbox" title="Light Mode" aria-checked="false" aria-label="Light mode" title="Switch theme">{% include "icons/moon.svg" %}{% include "icons/sun.svg" %}</a>
 </div>
