@@ -780,19 +780,33 @@ h2.post-year {
         margin: 0;
     }
 
-    .theme-icon {
+    .light-icon,
+    .audio-icon {
         cursor: pointer;
     }
 
-    .theme-icon svg {
+    .light-icon svg,
+    .audio-icon svg {
         display: block;
         height: 1.25em;
         fill: currentColor;
     }
+
+    .audio-icon {
+        display: inline-grid;
+    }
+
+    .audio-icon svg {
+        grid-area: 1 / 1;
+    }
+
+    a[id="audio-toggle"]:not(.muted) svg:last-child {
+        display: none;
+    }
 }
 
-:root:not(.light) .theme-icon svg:last-child,
-:root.light .theme-icon svg:first-child {
+:root:not(.light) .light-icon svg:last-child,
+:root.light .light-icon svg:first-child {
     display: none;
 }
 

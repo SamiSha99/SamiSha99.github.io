@@ -4,5 +4,6 @@
  -->{%- if forceMotion !== true %}<!--
     --><a onclick="toggleAnimations()" role="checkbox" aria-checked="true"><input id="animations-toggle-checkbox" type="checkbox"/> motion</a>|<!--
  -->{%- endif %}<!--
- --><a class="theme-icon" role="checkbox" title="Light Mode" aria-checked="false" aria-label="Light mode" title="Switch theme">{% include "icons/moon.svg" %}{% include "icons/sun.svg" %}</a>
+    --><a class="light-icon" role="checkbox" title="Light Mode" aria-checked="false" aria-label="Light mode">{% include "icons/moon.svg" %}{% include "icons/sun.svg" %}</a>|<!--
+    --><a class="audio-icon" role="checkbox" title="Toggle Audio" aria-checked="false" aria-label="Mute audio" id="audio-toggle">{% include "icons/volume.svg" %}{% include "icons/slash.svg" %}</a>
 </div>
