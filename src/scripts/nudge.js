@@ -1,5 +1,5 @@
-const DEFAULT_REACH = 75;
-const DEFAULT_MAX = 16;
+const DEFAULT_REACH = 100;
+const DEFAULT_MAX = 24;
 
 function setNudge(element, x, y) {
     element.style.transform = x || y ? `translate(${x}px, ${y}px)` : "";
@@ -38,4 +38,3 @@ export function initNudge() {
         elements.forEach((element) => nudge(element, event));
     });
 }
-
