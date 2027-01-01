@@ -7,7 +7,7 @@ banner: blog/2027/new-year/mediterranean _sea_haifa.jpg
 
 I made this blog site to eventually post my thoughts on a lot of topics, and I find that the new year 2027, is a great opportunity for a change for me.
 
-I consider myself a very sheltered person, driven by fear that I would be judged for putting my opinions on sensitive topics or being silenced.
+I consider myself a very sheltered person, driven by fear that I would be judged for putting my opinions on sensitive topics or being silenced (something driven by the environment I live in).
 
 Over the last few months, I realized that I am surrounding myself by open-minded people who are willing to see perspectives, and because of them: **I don't believe in fear anymore.**
 
