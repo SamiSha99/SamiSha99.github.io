@@ -8,9 +8,31 @@ const isMute = buttons.audio.enabled;
 // hehe funny sounds :3
 const uiAudioContext = new AudioContext();
 
+const suspendedDelays = {};
+const refreshableDelay = async (ms = 1000, requestName = "") => {
+    return new Promise((resolve, reject) => {
+        {
+            if (!requestName) {
+                reject("Must pass a valid name into requestName");
+                return;
+            }
+            const oldDelay = suspendedDelays[requestName];
+            oldDelay && clearTimeout(suspendedDelays[requestName]);
+            delete suspendedDelays[requestName];
+
+            const newDelay = setTimeout(() => {
+                resolve();
+            }, ms);
+            suspendedDelays[requestName] = newDelay;
+        }
+    });
+};
+
 buttons.audio.onApply = function () {
-    if (this.enabled()) uiAudioContext.suspend();
-    else uiAudioContext.resume();
+    refreshableDelay(250, "toggleAudio").then(() => {
+        if (this.enabled()) uiAudioContext.suspend();
+        else uiAudioContext.resume();
+    });
 };
 
 const constantSourceNode = new ConstantSourceNode(uiAudioContext, { offset: 0.00001 });
