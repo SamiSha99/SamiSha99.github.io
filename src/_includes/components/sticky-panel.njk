@@ -2,8 +2,8 @@
 <div class="sticky-panel button">
     <span class="back-to-top"><a>↑ top</a>|</span><!--
  -->{%- if forceMotion !== true %}<!--
-    --><a onclick="toggleAnimations()" role="checkbox" aria-checked="true"><input id="animations-toggle-checkbox" type="checkbox"/> motion</a>|<!--
+    --><a class="motion-icon" role="checkbox" title="Toggle Motions" aria-checked="true" aria-label="Toggle Motion" id="motion-toggle">{% include "icons/meteor.svg" %}{% include "icons/slash.svg" %}</a>|<!--
  -->{%- endif %}<!--
-    --><a class="light-icon" role="checkbox" title="Toggle Appearance" aria-checked="false" aria-label="Appearance Mode">{% include "icons/moon.svg" %}{% include "icons/sun.svg" %}</a>|<!--
-    --><a class="audio-icon" role="checkbox" title="Toggle Audio" aria-checked="false" aria-label="Mute audio" id="audio-toggle">{% include "icons/volume.svg" %}{% include "icons/slash.svg" %}</a>
+   --><a class="audio-icon" role="checkbox" title="Toggle Audio" aria-checked="false" aria-label="Mute audio" id="audio-toggle">{% include "icons/volume.svg" %}{% include "icons/slash.svg" %}</a>|<!--
+   --><a class="light-icon" role="checkbox" title="Toggle Appearance" aria-checked="false" aria-label="Appearance Mode">{% include "icons/moon.svg" %}{% include "icons/sun.svg" %}</a>
 </div>

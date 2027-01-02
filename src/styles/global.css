@@ -780,27 +780,37 @@ h2.post-year {
         margin: 0;
     }
 
+    .back-to-top a {
+        vertical-align: baseline;
+        line-height: 1;
+    }
+
     .light-icon,
-    .audio-icon {
+    .audio-icon,
+    .motion-icon {
         cursor: pointer;
     }
 
     .light-icon svg,
-    .audio-icon svg {
+    .audio-icon svg,
+    .motion-icon svg {
         display: block;
         height: 1.25em;
         fill: currentColor;
     }
 
-    .audio-icon {
+    .audio-icon,
+    .motion-icon {
         display: inline-grid;
     }
 
-    .audio-icon svg {
+    .audio-icon svg,
+    .motion-icon svg {
         grid-area: 1 / 1;
     }
 
-    a[id="audio-toggle"]:not(.muted) svg:last-child {
+    a[id="audio-toggle"]:not(.muted) svg:last-child,
+    a[id="motion-toggle"]:not(.no-motion) svg:last-child {
         display: none;
     }
 }

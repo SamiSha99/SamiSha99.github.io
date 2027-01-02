@@ -38,6 +38,7 @@ const initSticky = () => {
     const buttons = {};
     buttons.light = new StickyButton("light", "light", document.documentElement);
     buttons.audio = new StickyButton("audio", "muted");
+    buttons.motion = new StickyButton("motion", "no-motion");
     return buttons;
 };
 

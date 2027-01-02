@@ -35,6 +35,16 @@ buttons.audio.onApply = function () {
     });
 };
 
+buttons.motion.onApply = function () {
+    const off = !document.documentElement.classList.contains("no-motion");
+    if (off) window.animations.stop();
+    else window.animations.start();
+    document.documentElement.classList.toggle("no-motion", off);
+    if (off) localStorage.setItem("animations", "off");
+    else localStorage.removeItem("animations");
+    updateAnimationToggle();
+};
+
 const constantSourceNode = new ConstantSourceNode(uiAudioContext, { offset: 0.00001 });
 constantSourceNode.connect(uiAudioContext.destination);
 constantSourceNode.start();
@@ -193,7 +203,6 @@ document.querySelectorAll("[data-copy]").forEach((element) => {
 window.blockPage = blockPage;
 window.areYouABotQuestionMark = areYouABotQuestionMark;
 window.resume = resume;
-window.toggleAnimations = toggleAnimations;
 
 function openTab(tabId) {
     if (!tabId) return;
